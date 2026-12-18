@@ -109,6 +109,13 @@ export class AgeSelectorInteractive extends HTMLElement {
         this.age = keys[event.key];
       }
     }, opts);
+    let drag = null, suppressClick = false;
+    list.addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' || e.button !== 0) return; drag = {y:e.clientY, age:this.age, id:e.pointerId}; suppressClick=false; }, opts);
+    list.addEventListener('pointermove', e => { if(!drag || drag.id!==e.pointerId) return; if(!(e.buttons & 1)){drag=null;return;} const dy=drag.y-e.clientY; if(Math.abs(dy)>5){suppressClick=true;list.setPointerCapture(e.pointerId);this.age=drag.age+Math.round(dy/22);e.preventDefault();} }, opts);
+    const finish=()=>{drag=null;};
+    list.addEventListener('pointerup',finish,opts);
+    list.addEventListener('pointercancel',finish,opts);
+    list.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},{capture:true,signal:this.#abort.signal});
     let wheelDelta = 0;
     list.addEventListener('wheel', (event) => {
       event.preventDefault();
@@ -137,7 +144,7 @@ export class AgeSelectorInteractive extends HTMLElement {
     if (!this.#ready) return;
     const root = this.shadowRoot;
     const person = root.querySelector('.person');
-    person.innerHTML = createAvatar(this.#gender);
+    if (person.dataset.gender !== this.#gender) { person.innerHTML = createAvatar(this.#gender); person.dataset.gender = this.#gender; }
     person.style.setProperty('--asi-scale', String(0.40 + (this.#age - MIN) / (MAX - MIN) * 0.60));
     person.setAttribute('aria-label', 'کاراکتر ' + (this.#gender === 'girl' ? 'دختر' : 'پسر') + ' ' + fa(this.#age) + ' ساله');
     root.querySelector('.selected-age').textContent = fa(this.#age) + ' سال';
