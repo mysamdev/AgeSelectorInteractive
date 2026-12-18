@@ -1,0 +1,25 @@
+name: Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for f in src/*.js; do node --input-type=module --check < "$f"; done
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.7.1 >/dev/null 2>&1; then
+            gh release create v1.7.1 --target "$GITHUB_SHA" --title "AgeSelectorInteractive v1.7.1" --notes "Modular age selector, pointer drag, wheel control and illustrated SVG avatars. Browser validation pending."
+          fi
