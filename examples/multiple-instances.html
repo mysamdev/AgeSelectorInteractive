@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgeSelectorInteractive — Multiple instances</title>
+<style>body{margin:0;background:#0d1022;color:#fff;font-family:Tahoma,Arial,sans-serif;padding:24px}main{max-width:1100px;margin:auto}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}pre{white-space:pre-wrap;color:#c1d5ff}</style>
+<script type="module" src="../src/age-selector.js"></script>
+</head>
+<body>
+<main><h1>نمونه استفاده مجدد از کامپوننت</h1>
+<section>
+<age-selector-interactive id="a" age="6" gender="girl" style="--asi-accent:#da79cf"></age-selector-interactive>
+<age-selector-interactive id="b" age="18" gender="boy" style="--asi-accent:#47b7c8"></age-selector-interactive>
+</section>
+<pre id="state" aria-live="polite"></pre>
+</main>
+<script type="module">
+const a = document.querySelector('#a');
+const b = document.querySelector('#b');
+const state = document.querySelector('#state');
+function show() { state.textContent = JSON.stringify({ first: a.getValue(), second: b.getValue() }, null, 2); }
+a.addEventListener('agechange', show);
+b.addEventListener('agechange', show);
+show();
+</script>
+</body></html>
