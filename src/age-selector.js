@@ -111,17 +111,19 @@ export class AgeSelectorInteractive extends HTMLElement {
     }, opts);
     let drag = null, suppressClick = false;
     list.addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' || e.button !== 0) return; drag = {y:e.clientY, age:this.age, id:e.pointerId}; suppressClick=false; }, opts);
-    list.addEventListener('pointermove', e => { if(!drag || drag.id!==e.pointerId) return; if(!(e.buttons & 1)){drag=null;return;} const dy=drag.y-e.clientY; if(Math.abs(dy)>5){suppressClick=true;list.setPointerCapture(e.pointerId);this.age=drag.age+Math.round(dy/22);e.preventDefault();} }, opts);
-    const finish=()=>{drag=null;};
+    list.addEventListener('pointermove', e => { if(!drag || drag.id!==e.pointerId) return; if(!(e.buttons & 1)){drag=null;return;} const dy=drag.y-e.clientY; if(Math.abs(dy)>5){suppressClick=true;list.classList.add('dragging');list.setPointerCapture(e.pointerId);this.age=drag.age+Math.round(dy/22);e.preventDefault();} }, opts);
+    const finish=()=>{drag=null;list.classList.remove('dragging');};
     list.addEventListener('pointerup',finish,opts);
     list.addEventListener('pointercancel',finish,opts);
+    list.addEventListener('lostpointercapture',finish,opts);
     list.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;}},{capture:true,signal:this.#abort.signal});
     let wheelDelta = 0;
     list.addEventListener('wheel', (event) => {
       event.preventDefault();
-      wheelDelta += event.deltaY;
+      wheelDelta += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? list.clientHeight : 1);
       if (Math.abs(wheelDelta) >= 25) {
-        this.age += wheelDelta < 0 ? 1 : -1;
+        const steps = Math.min(3, Math.floor(Math.abs(wheelDelta)/25));
+        this.age += wheelDelta < 0 ? steps : -steps;
         wheelDelta = 0;
       }
     }, { passive: false, signal: this.#abort.signal });
