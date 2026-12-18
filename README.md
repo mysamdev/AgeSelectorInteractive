@@ -1,40 +1,100 @@
 # AgeSelectorInteractive
 
-Interactive age selector (2–22) with a vertical scrolling ruler and smoothly growing illustrated SVG characters (boy/girl).
+Reusable, dependency-free **Web Component** for selecting ages 2–22 on a vertical column. A boy or girl SVG character grows smoothly as age increases.
 
-## Features
-- Vertical ages from 22 (top) to 2 (bottom); higher age grows the character.
-- Boy/girl selector, Persian RTL interface, responsive layout.
-- Touch, pointer wheel, click, and keyboard (arrows, Home, End, PageUp/PageDown).
-- Accessible labels, focus indicators, reduced-motion support.
-- Zero external dependencies. Runs as static HTML.
+**Version:** 1.1.0 · **Language:** JavaScript ES modules + Shadow DOM · **Dependencies:** none
 
-## Run locally
-Open `index.html` in a browser, or use:
-```bash
+## Quick start
+
+Serve the repository over HTTP (ES modules don't reliably work from file://):
+
+\`\`\`bash
 python3 -m http.server 8080
-```
-Then visit http://localhost:8080
+\`\`\`
 
-## Docker
-```bash
+Open http://localhost:8080
+
+Or run with Docker:
+
+\`\`\`bash
 docker compose up -d --build
-```
-Visit http://localhost:8080
+\`\`\`
 
-## JavaScript API
-```js
-AgeSelectorInteractive.getAge();
-AgeSelectorInteractive.getGender();
-AgeSelectorInteractive.setAge(14);
-AgeSelectorInteractive.setGender('girl');
-document.addEventListener('agechange', e => console.log(e.detail));
-// detail: { age, gender, phase }
-```
+## Embed in any web project
 
-## Limitations
-Height/character growth is illustrative only, not a medical growth prediction. For production integration, scope component CSS and extract state to your framework.
+Copy the entire \`src/\` directory, keeping the files together, into the destination project, for example \`public/vendor/age-selector/\`. Load it from a module script:
 
-## Changelog
-### v1.0.0 (2026-12-18)
-Initial vertical age wheel, interactive boy/girl SVG growth animation, API, and Docker setup.
+\`\`\`html
+<script type="module" src="/vendor/age-selector/age-selector.js"></script>
+<age-selector-interactive age="8" gender="girl"></age-selector-interactive>
+\`\`\`
+
+The component uses **Shadow DOM** to isolate its CSS and internal nodes. Multiple independent instances are supported.
+
+## React or Next.js
+
+Load the ES module on the **client only**; configure the tag via standard HTML attributes or its \`age\` and \`gender\` JS properties. Listen to the native \`agechange\` CustomEvent with \`addEventListener\`. For Next.js, ensure browser-only registration before rendering the custom element and place the module under an accessible client URL or bundle it through the application.
+
+## Web Component API
+
+| Interface | Details |
+| --- | --- |
+| HTML tag | \`<age-selector-interactive>\` |
+| \`age\` attribute/property | Integer, clamped to 2–22 (default 10) |
+| \`gender\` attribute/property | \`"boy"\` or \`"girl"\` (default boy) |
+| \`compact\` attribute | Reduced outer spacing |
+| \`.setAge(number)\` | Programmatic age update |
+| \`.setGender("girl")\` | Programmatic avatar switch |
+| \`.getValue()\` | \`{ age, gender, phase }\` |
+| \`agechange\` event | Bubbles, composed, with \`event.detail = {age,gender,phase}\` |
+
+Example:
+
+\`\`\`js
+const picker = document.querySelector('age-selector-interactive');
+picker.setAge(14);
+picker.setGender('girl');
+picker.addEventListener('agechange', event => {
+  console.log(event.detail);
+});
+\`\`\`
+
+### Theme tokens
+
+Override on the HTML element or an ancestor:
+
+\`\`\`css
+age-selector-interactive {
+  --asi-accent: #14b8a6;
+  --asi-bg: #111827;
+  --asi-surface: #1f2937;
+  --asi-text: #ffffff;
+  --asi-muted: #cbd5e1;
+}
+\`\`\`
+
+Shadow parts available: \`heading\`, \`scene\`, \`person\`, \`wheel\`, \`summary\` (via \`::part\`).
+
+## Structure
+
+\`\`\`text
+src/
+  age-selector.js     # public custom element, state, events, behavior
+  avatar.js           # dependency-free SVG boy/girl illustration
+  styles.js           # encapsulated component styling
+index.html            # working example / demo
+Dockerfile
+compose.yaml
+README.md
+\`\`\`
+
+## Accessibility and safety
+
+RTL Persian UI, reduced-motion support, keyboard input, touch input, accessible age labels. No external API or personal data persistence. **Character scaling is illustrative only, not a medical growth or actual height estimate.** This component accepts no external HTML content.
+
+## Version history
+
+- **v1.1.0** — Extract reusable Shadow DOM component, theme API, public methods/events.
+- **v1.0.0** — Initial standalone page.
+
+License: No license file is included; add a license before reusing this repository outside environments you own.
