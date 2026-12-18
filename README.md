@@ -8,62 +8,62 @@ Reusable, dependency-free **Web Component** for selecting ages 2–22 on a verti
 
 Serve the repository over HTTP (ES modules don't reliably work from file://):
 
-\`\`\`bash
+```bash
 python3 -m http.server 8080
-\`\`\`
+```
 
 Open http://localhost:8080
 
 Or run with Docker:
 
-\`\`\`bash
+```bash
 docker compose up -d --build
-\`\`\`
+```
 
 ## Embed in any web project
 
-Copy the entire \`src/\` directory, keeping the files together, into the destination project, for example \`public/vendor/age-selector/\`. Load it from a module script:
+Copy the entire `src/` directory, keeping the files together, into the destination project, for example `public/vendor/age-selector/`. Load it from a module script:
 
-\`\`\`html
+```html
 <script type="module" src="/vendor/age-selector/age-selector.js"></script>
 <age-selector-interactive age="8" gender="girl"></age-selector-interactive>
-\`\`\`
+```
 
 The component uses **Shadow DOM** to isolate its CSS and internal nodes. Multiple independent instances are supported.
 
 ## React or Next.js
 
-Load the ES module on the **client only**; configure the tag via standard HTML attributes or its \`age\` and \`gender\` JS properties. Listen to the native \`agechange\` CustomEvent with \`addEventListener\`. For Next.js, ensure browser-only registration before rendering the custom element and place the module under an accessible client URL or bundle it through the application.
+Load the ES module on the **client only**; configure the tag via standard HTML attributes or its `age` and `gender` JS properties. Listen to the native `agechange` CustomEvent with `addEventListener`. For Next.js, ensure browser-only registration before rendering the custom element and place the module under an accessible client URL or bundle it through the application.
 
 ## Web Component API
 
 | Interface | Details |
 | --- | --- |
-| HTML tag | \`<age-selector-interactive>\` |
-| \`age\` attribute/property | Integer, clamped to 2–22 (default 10) |
-| \`gender\` attribute/property | \`"boy"\` or \`"girl"\` (default boy) |
-| \`compact\` attribute | Reduced outer spacing |
-| \`.setAge(number)\` | Programmatic age update |
-| \`.setGender("girl")\` | Programmatic avatar switch |
-| \`.getValue()\` | \`{ age, gender, phase }\` |
-| \`agechange\` event | Bubbles, composed, with \`event.detail = {age,gender,phase}\` |
+| HTML tag | `<age-selector-interactive>` |
+| `age` attribute/property | Integer, clamped to 2–22 (default 10) |
+| `gender` attribute/property | `"boy"` or `"girl"` (default boy) |
+| `compact` attribute | Reduced outer spacing |
+| `.setAge(number)` | Programmatic age update |
+| `.setGender("girl")` | Programmatic avatar switch |
+| `.getValue()` | `{ age, gender, phase }` |
+| `agechange` event | Bubbles, composed, with `event.detail = {age,gender,phase}` |
 
 Example:
 
-\`\`\`js
+```js
 const picker = document.querySelector('age-selector-interactive');
 picker.setAge(14);
 picker.setGender('girl');
 picker.addEventListener('agechange', event => {
   console.log(event.detail);
 });
-\`\`\`
+```
 
 ### Theme tokens
 
 Override on the HTML element or an ancestor:
 
-\`\`\`css
+```css
 age-selector-interactive {
   --asi-accent: #14b8a6;
   --asi-bg: #111827;
@@ -71,13 +71,13 @@ age-selector-interactive {
   --asi-text: #ffffff;
   --asi-muted: #cbd5e1;
 }
-\`\`\`
+```
 
-Shadow parts available: \`heading\`, \`scene\`, \`person\`, \`wheel\`, \`summary\` (via \`::part\`).
+Shadow parts available: `heading`, `scene`, `person`, `wheel`, `summary` (via `::part`).
 
 ## Structure
 
-\`\`\`text
+```text
 src/
   age-selector.js     # public custom element, state, events, behavior
   avatar.js           # dependency-free SVG boy/girl illustration
@@ -86,7 +86,7 @@ index.html            # working example / demo
 Dockerfile
 compose.yaml
 README.md
-\`\`\`
+```
 
 ## Accessibility and safety
 
