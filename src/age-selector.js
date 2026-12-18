@@ -59,6 +59,7 @@ export class AgeSelectorInteractive extends HTMLElement {
   set gender(value) { this.#setGender(value); }
   setAge(value) { this.age = value; }
   setGender(value) { this.gender = value; }
+  get version() { return '1.6.0'; }
   getValue() { return { age: this.#age, gender: this.#gender, phase: phase(this.#age) }; }
   #setAge(value, emit = true) {
     const next = this.#parseAge(value, this.#age);
@@ -146,7 +147,7 @@ export class AgeSelectorInteractive extends HTMLElement {
     if (!this.#ready) return;
     const root = this.shadowRoot;
     const person = root.querySelector('.person');
-    if (person.dataset.gender !== this.#gender) { person.innerHTML = createAvatar(this.#gender); person.dataset.gender = this.#gender; }
+    if (person.dataset.gender !== this.#gender || person.dataset.stage !== String(this.#age <= 6)) { person.innerHTML = createAvatar(this.#gender, this.#age); person.dataset.gender = this.#gender; person.dataset.stage = String(this.#age <= 6); }
     person.style.setProperty('--asi-scale', String(0.40 + (this.#age - MIN) / (MAX - MIN) * 0.60));
     person.setAttribute('aria-label', 'کاراکتر ' + (this.#gender === 'girl' ? 'دختر' : 'پسر') + ' ' + fa(this.#age) + ' ساله');
     root.querySelector('.selected-age').textContent = fa(this.#age) + ' سال';
