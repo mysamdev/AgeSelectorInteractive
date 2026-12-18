@@ -43,6 +43,7 @@ export class AgeSelectorInteractive extends HTMLElement {
     this.#abort = null;
     clearTimeout(this.#scrollTimer);
     this.#ready = false;
+    this.#scrollLock = false;
   }
   attributeChangedCallback(name, oldValue, newValue) {
     if (oldValue === newValue || !this.#ready) return;
@@ -59,7 +60,7 @@ export class AgeSelectorInteractive extends HTMLElement {
   set gender(value) { this.#setGender(value); }
   setAge(value) { this.age = value; }
   setGender(value) { this.gender = value; }
-  get version() { return '1.6.0'; }
+  get version() { return '1.7.1'; }
   getValue() { return { age: this.#age, gender: this.#gender, phase: phase(this.#age) }; }
   #setAge(value, emit = true) {
     const next = this.#parseAge(value, this.#age);
