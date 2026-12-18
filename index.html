@@ -1,110 +1,32 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11142b">
-<title>AgeSelectorInteractive — انتخاب سن تعاملی</title>
+<title>AgeSelectorInteractive — Reusable Web Component</title>
 <style>
-:root{font-family:Tahoma,Arial,sans-serif;color:#f8f8ff;background:#0d1022;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 75% 15%,#29245c 0,transparent 42%),radial-gradient(circle at 20% 85%,#143b5b 0,transparent 44%),#0d1022;display:grid;place-items:center;padding:24px}
-.app{width:min(980px,100%);background:linear-gradient(145deg,#222446e8,#14172eea);border:1px solid #ffffff25;box-shadow:0 28px 95px #0008;border-radius:32px;padding:clamp(18px,4vw,36px);overflow:hidden}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(23px,3vw,34px);margin:0 0 10px}.muted{color:#b4bdd7;margin:0;line-height:1.9;font-size:14px}
-.switch{display:flex;padding:5px;border:1px solid #ffffff29;background:#0b102c;border-radius:16px;gap:4px}
-.switch button{border:0;background:transparent;color:#bec8e3;border-radius:12px;padding:12px 20px;cursor:pointer;font:inherit;transition:background .25s,transform .25s}
-.switch button[aria-pressed=true]{color:white;background:linear-gradient(120deg,#7a5df4,#4d90f5);box-shadow:0 5px 16px #715cff66}.switch button:active{transform:scale(.96)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:clamp(12px,4vw,42px);direction:ltr;align-items:stretch;margin-top:30px}
-.scene{direction:rtl;position:relative;min-height:485px;border:1px solid #ffffff19;border-radius:24px;background:radial-gradient(ellipse at 50% 65%,#5965c240,transparent 60%),linear-gradient(180deg,#ffffff06,#ffffff02);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding-bottom:60px}
-.scene::before{content:"";position:absolute;inset:auto 0 58px;height:2px;background:linear-gradient(90deg,transparent,#9a9ffd66,transparent)}
-.orbit{position:absolute;bottom:40px;width:210px;height:44px;border:2px solid #af90ff99;border-radius:50%;box-shadow:0 0 24px #7059f47a;animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 40px #6ab8ffbc}}
-.figure-wrap{position:relative;z-index:2;height:375px;width:210px;display:flex;align-items:end;justify-content:center;pointer-events:none}
-.figure{width:180px;height:390px;transform-origin:bottom center;transform:scale(var(--scale));transition:transform .65s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 10px 24px #0008)}
-.figure svg{display:block;width:100%;height:100%;overflow:visible}
-.heightlabel{position:absolute;top:18px;left:18px;direction:rtl;border:1px solid #ffffff24;background:#141937b8;border-radius:14px;padding:11px 15px;color:#c7cdef;font-size:12px}.heightlabel strong{display:block;font-size:18px;color:white;margin-top:3px}
-.growth{position:absolute;bottom:70px;right:13px;width:11px;height:78%;border-right:2px dotted #b4a1ef65;display:flex;flex-direction:column;justify-content:space-between;color:#b1badc;font-size:10px}
-.growth span{transform:translateX(15px)}
-.scene-tag{position:absolute;bottom:12px;font-size:12px;color:#bec6eb}
-.selector{direction:rtl;position:relative;border-radius:24px;background:linear-gradient(155deg,#1a2655,#252252);border:1px solid #ffffff23;display:flex;flex-direction:column;align-items:center;padding:14px 10px;box-shadow:inset 0 0 30px #817cff1b}
-.selector h2{margin:4px 0 16px;font-size:16px}
-.age-list{position:relative;height:400px;width:100%;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;direction:ltr;outline:none}
-.age-list::-webkit-scrollbar{display:none}.age-list button{display:flex;align-items:center;justify-content:center;height:56px;width:100%;border:0;color:#a6afd1;background:transparent;font:600 19px Tahoma,Arial,sans-serif;cursor:pointer;scroll-snap-align:center;transition:color .25s,transform .25s,background .25s}
-.age-list button[aria-selected=true]{font-size:29px;color:white;background:linear-gradient(100deg,#6253d8,#9759ef);border-radius:15px;box-shadow:0 0 21px #8f67ff66;transform:scale(1.02)}
-.age-list button:focus-visible,.switch button:focus-visible,.nudge:focus-visible{outline:3px solid #8cc9ff;outline-offset:2px}
-.selector-nav{display:flex;justify-content:space-between;width:100%;gap:8px;margin-top:12px}.nudge{color:white;background:#7773d433;border:1px solid #ffffff24;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit}
-.summary{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 22px;margin-top:22px;border-radius:20px;background:#ffffff0b;border:1px solid #ffffff15}.summary strong{font-size:20px}.summary small{display:block;color:#aeb8da;margin-top:7px}.chip{padding:9px 14px;border-radius:30px;background:#8677ef35;color:#ddd5ff;font-size:13px}
-footer{margin-top:16px;color:#818eaf;font-size:11px;text-align:center}
-@media(max-width:600px){body{padding:9px}.app{border-radius:20px;padding:15px}.stage{grid-template-columns:minmax(0,1fr) 88px;gap:9px;margin-top:15px}.scene{min-height:385px;padding-bottom:45px}.figure-wrap{height:320px;width:100%}.figure{width:150px;height:325px}.age-list{height:318px}.age-list button{height:48px;font-size:15px}.age-list button[aria-selected=true]{font-size:23px}.selector{padding:10px 5px}.selector h2{font-size:13px}.selector-nav{gap:2px}.nudge{padding:7px 8px}.heightlabel{top:9px;left:8px;padding:7px;font-size:10px}.heightlabel strong{font-size:13px}.growth{right:7px}.orbit{bottom:38px;width:130px}.summary{padding:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 75% 15%,#29245c 0,transparent 42%),radial-gradient(circle at 20% 85%,#143b5b 0,transparent 44%),#0d1022;color:#fff;font-family:Tahoma,Arial,sans-serif}
+main{width:min(980px,100%)}.instructions{color:#bac2e2;font-size:13px;line-height:1.9;margin-top:12px}
+.output{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1f2443;padding:14px 18px;border:1px solid #ffffff20;border-radius:15px;margin-top:16px;flex-wrap:wrap}
+code{font-family:monospace;color:#c5a9ff}
+@media(max-width:600px){body{padding:10px}}
 </style>
+<script type="module" src="./src/age-selector.js"></script>
 </head>
 <body>
-<main class="app">
-<header>
-<div><h1>✨ انتخاب سن</h1><p class="muted">سن را در ستون عمودی از پایین به بالا تغییر بده؛ کاراکتر هم همراه آن رشد می‌کند.</p></div>
-<div class="switch" role="group" aria-label="انتخاب کاراکتر"><button type="button" data-gender="boy" aria-pressed="true">👦 پسر</button><button type="button" data-gender="girl" aria-pressed="false">👧 دختر</button></div>
-</header>
-<section class="stage" aria-label="انتخاب سن و نمایش رشد">
-<div class="scene">
-<div class="heightlabel">قد نمایشی کاراکتر<strong id="height">۱۴۵ سانتی‌متر</strong></div>
-<div class="growth" aria-hidden="true"><span>بالا</span><span>رشد</span><span>پایین</span></div>
-<div class="orbit" aria-hidden="true"></div>
-<div class="figure-wrap"><div class="figure" id="figure" style="--scale:.78" role="img" aria-label="کاراکتر پسر ۱۰ ساله"></div></div>
-<div class="scene-tag">رشد انیمیشنی شخصیت • اندازه‌ها صرفاً نمایشی‌اند</div>
-</div>
-<aside class="selector"><h2>سن (سال)</h2><div id="age-list" class="age-list" role="listbox" aria-label="انتخاب سن از ۲ تا ۲۲ سال" tabindex="0"></div><div class="selector-nav"><button type="button" id="older" class="nudge" aria-label="افزایش سن">↑</button><button type="button" id="younger" class="nudge" aria-label="کاهش سن">↓</button></div></aside>
-</section>
-<div class="summary" aria-live="polite"><div><strong id="selection">۱۰ سال</strong><small id="phase">کودکی میانی</small></div><div class="chip" id="gender-name">کاراکتر پسر</div></div>
-<footer>AgeSelectorInteractive v1.0.0 · Standalone HTML, CSS & JavaScript</footer>
+<main>
+<age-selector-interactive id="age-picker" age="10" gender="boy" style="--asi-accent:#8269f5"></age-selector-interactive>
+<div class="output" aria-live="polite"><span>خروجی ماژول:</span><code id="result">age: 10 | gender: boy</code></div>
+<p class="instructions">کامپوننت مستقل است؛ برای استفاده در پروژه دیگر فایل‌های پوشه src را کپی کرده و ماژول را import کنید. انتخاب سن با لمس، اسکرول، کلیک یا کیبورد امکان‌پذیر است.</p>
 </main>
-<script>
-(()=>{'use strict';
-const min=2,max=22,list=document.querySelector('#age-list'),figure=document.querySelector('#figure');
-let age=10,gender='boy',scrollTimer,lock=false;
-const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
-const phase=n=>n<=5?'اوایل کودکی':n<=6?'آمادگی مدرسه':n<=12?'کودکی میانی':n<=15?'اوایل نوجوانی':n<=18?'نوجوانی':'جوانی';
-function avatar(g){
-const girl=g==='girl',main=girl?'#d18bf9':'#6596fb',dark=girl?'#8157c8':'#3656ac';
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 390" aria-hidden="true">'+
-'<defs><linearGradient id="shirt" x2="1" y2="1"><stop stop-color="'+main+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient></defs>'+
-'<ellipse cx="90" cy="382" rx="54" ry="7" fill="#141837" opacity=".4"/>'+
-'<rect x="64" y="249" width="23" height="111" rx="11" fill="#35405f"/><rect x="93" y="249" width="23" height="111" rx="11" fill="#35405f"/>'+
-'<path d="M56 350h33v25H48q-7-13 8-25M97 350h30q16 12 4 25H93z" fill="#f3f5ff"/>'+
-(girl?'<path d="M51 81Q35 28 90 23q55 2 39 63l-9 47H60z" fill="#342b49"/>':'<path d="M54 77Q35 27 90 27q46 0 36 51z" fill="#332b49"/>')+
-'<rect x="80" y="113" width="20" height="31" rx="8" fill="#e1a77d"/>'+
-'<path d="M63 139Q90 126 117 139L134 254Q92 275 45 254z" fill="url(#shirt)"/>'+
-'<path d="M61 143Q41 140 33 172L24 248q7 13 17 4l29-74z" fill="url(#shirt)"/>'+
-'<path d="M119 143q20-2 28 30l9 75q-7 12-18 4l-29-73z" fill="url(#shirt)"/>'+
-'<ellipse cx="32" cy="254" rx="10" ry="16" fill="#eeb58b"/><ellipse cx="148" cy="254" rx="10" ry="16" fill="#eeb58b"/>'+
-'<ellipse cx="90" cy="88" rx="42" ry="51" fill="#f1bc94"/>'+
-'<path d="M48 79q-4-55 42-55 47 0 42 57Q119 54 108 57q-23 13-60 22z" fill="#332b49"/>'+
-(girl?'<path d="M50 71Q33 115 45 148q10-12 13-43M129 73q16 45 3 74l-14-35" fill="#332b49"/>':'')+
-'<ellipse cx="74" cy="91" rx="4" ry="5" fill="#2b2838"/><ellipse cx="106" cy="91" rx="4" ry="5" fill="#2b2838"/>'+
-'<path d="M81 113q10 9 19 0" fill="none" stroke="#a96065" stroke-width="3" stroke-linecap="round"/>'+
-'<path d="M80 143l10 14 10-14" fill="none" stroke="#e9eaff" stroke-width="5"/>'+
-'</svg>';
-}
-function setAge(next,{scroll=true,emit=true}={}){
-age=Math.max(min,Math.min(max,Math.round(Number(next)||min)));
-const scale=.40+(age-2)/20*.60;
-figure.style.setProperty('--scale',scale.toFixed(3));
-figure.setAttribute('aria-label','کاراکتر '+(gender==='boy'?'پسر':'دختر')+' '+fa(age)+' ساله');
-document.querySelector('#selection').textContent=fa(age)+' سال';
-document.querySelector('#phase').textContent=phase(age);
-document.querySelector('#height').textContent='متناسب با '+fa(age)+' سال';
-for(const b of list.querySelectorAll('button')){const active=Number(b.dataset.age)===age;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;}
-if(scroll){const target=list.querySelector('[data-age="'+age+'"]');if(target){lock=true;target.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>lock=false,750);}}
-if(emit)document.dispatchEvent(new CustomEvent('agechange',{detail:{age,gender,phase:phase(age)}}));
-}
-for(let n=max;n>=min;n--){const b=document.createElement('button');b.type='button';b.dataset.age=n;b.setAttribute('role','option');b.textContent=fa(n);b.addEventListener('click',()=>setAge(n));list.append(b);}
-function switchGender(g){gender=g;figure.innerHTML=avatar(g);document.querySelector('#gender-name').textContent='کاراکتر '+(g==='boy'?'پسر':'دختر');document.querySelectorAll('[data-gender]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gender===g)));setAge(age);}
-document.querySelectorAll('[data-gender]').forEach(b=>b.addEventListener('click',()=>switchGender(b.dataset.gender)));
-document.querySelector('#older').addEventListener('click',()=>setAge(age+1));
-document.querySelector('#younger').addEventListener('click',()=>setAge(age-1));
-list.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?max:e.key==='End'?min:e.key==='ArrowUp'?age+1:e.key==='ArrowDown'?age-1:e.key==='PageUp'?age+5:age-5;setAge(n);}});
-let wheelAcc=0;list.addEventListener('wheel',e=>{e.preventDefault();wheelAcc+=e.deltaY;if(Math.abs(wheelAcc)>28){setAge(age+(wheelAcc<0?1:-1));wheelAcc=0;}},{passive:false});
-list.addEventListener('scroll',()=>{if(lock)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const midpoint=list.scrollTop+list.clientHeight/2;let closest=null,diff=Infinity;for(const b of list.querySelectorAll('button')){const center=b.offsetTop+b.offsetHeight/2;const d=Math.abs(midpoint-center);if(d<diff){diff=d;closest=b;}}if(closest)setAge(Number(closest.dataset.age),{scroll:false});},100);});
-window.AgeSelectorInteractive={getAge:()=>age,getGender:()=>gender,setAge,setGender:switchGender};
-figure.innerHTML=avatar(gender);setAge(age,{emit:false});
-})();
+<script type="module">
+const picker = document.getElementById('age-picker');
+const result = document.getElementById('result');
+picker.addEventListener('agechange', event => {
+  const { age, gender } = event.detail;
+  result.textContent = 'age: ' + age + ' | gender: ' + gender;
+});
 </script>
 </body></html>
