@@ -2,7 +2,7 @@
 
 Reusable, dependency-free **Web Component** for selecting ages 2–22 on a vertical column. A boy or girl SVG character grows smoothly as age increases.
 
-**Version:** 1.1.0 · **Language:** JavaScript ES modules + Shadow DOM · **Dependencies:** none
+**Version:** 1.7.0 · **Language:** JavaScript ES modules + Shadow DOM · **Dependencies:** none
 
 ## Quick start
 
@@ -98,3 +98,18 @@ RTL Persian UI, reduced-motion support, keyboard input, touch input, accessible 
 - **v1.0.0** — Initial standalone page.
 
 License: No license file is included; add a license before reusing this repository outside environments you own.
+
+## Development updates
+- v1.3.0: normalized wheel and drag lifecycle.
+- v1.4.0: left-side glass ruler and endpoint padding.
+- v1.5.0: detailed SVG gradients and age-dependent accessories.
+- v1.6.0: age-aware avatar integration and version getter.
+- v1.7.0: documentation and manual verification checklist.
+
+## Manual verification
+- Select ages 2 and 22 using Home/End, wheel and drag.
+- Switch both avatars and check the growth transition.
+- Open examples/multiple-instances.html and verify independent state.
+- Check reduced motion and narrow mobile layout.
+
+The checklist is not a record of executed browser tests. SVG assets are illustrative, not the high-fidelity 3D mockup assets.
