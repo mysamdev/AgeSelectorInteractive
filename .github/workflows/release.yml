@@ -11,15 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: |
+          sha256sum --check <<'CHECKSUMS'
+          878f5fee816a63eb7cc8efd762489635044576d56fef27eb14db208ef6786409  index.html
+          de2d2714512ad50fb0c1c920b8c4dd2b2d3f01fb2e47e2b9d17f32c7fc121258  src/age-selector.js
+          889a0baf9b6446b4d6a2e17fb711924071e6ce06cbf56ea2a6ac886bd49f08db  src/avatar.js
+          1ed81d27efe952ab77976886b5eb12cb66603697e57169a93759e4f10f109a1d  src/styles.js
+          CHECKSUMS
           for f in src/*.js; do node --input-type=module --check < "$f"; done
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_COMMIT: 127a02bcff99573e796d45fe966889c1dfb0cd04e49dde8046bcaeb95c891d55
         run: |
           if ! gh release view v1.7.1 >/dev/null 2>&1; then
-            gh release create v1.7.1 --target "$GITHUB_SHA" --title "AgeSelectorInteractive v1.7.1" --notes "Modular age selector, pointer drag, wheel control and illustrated SVG avatars. Browser validation pending."
+            gh release create v1.7.1 --target "$RELEASE_COMMIT" --title "AgeSelectorInteractive v1.7.1" --notes "Modular age selector, pointer drag, wheel control and illustrated SVG avatars. Browser validation pending."
           fi
