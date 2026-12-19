@@ -10,10 +10,15 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: refs/heads/main
-          persist-credentials: false
+      - name: Checkout verified SHA-256 commit
+        env:
+          RELEASE_COMMIT: 127a02bcff99573e796d45fe966889c1dfb0cd04e49dde8046bcaeb95c891d55
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$RELEASE_COMMIT"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
